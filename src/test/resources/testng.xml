@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+    Responsive Testing Suite
+    ─────────────────────────────────────────────────────────────────────────────
+    Structure:
+      Suite
+        ├── Core Viewports (parallel)   — runs all tests on the 7 key viewports
+        ├── Mobile Suite               — mobile-only tests
+        ├── Tablet Suite               — tablet-only tests
+        └── Desktop Suite              — desktop tests
+
+    Execution:  mvn test
+    Override:   mvn test -Dbase.url=https://myapp.com -Dbrowser=firefox -Dheadless=false
+-->
+<suite name="Responsive Test Suite" verbose="1" parallel="tests" thread-count="4">
+
+    <listeners>
+        <listener class-name="com.responsive.framework.listeners.ExtentReportListener"/>
+    </listeners>
+
+    <!-- ─── Core Cross-Viewport Tests (7 key viewports) ─────────────────────── -->
+    <test name="Navigation Bar — All Core Viewports" parallel="methods" thread-count="4">
+        <parameter name="viewport" value="DESKTOP_HD"/>
+        <classes>
+            <class name="com.responsive.tests.NavigationBarTest"/>
+        </classes>
+    </test>
+
+    <!-- ─── Mobile Suite ──────────────────────────────────────────────────────── -->
+    <test name="Homepage — iPhone SE" parallel="methods" thread-count="2">
+        <parameter name="viewport" value="IPHONE_SE"/>
+        <classes>
+            <class name="com.responsive.tests.HomepageLayoutTest">
+                <methods>
+                    <include name="testHeroVisibility"/>
+                    <include name="testFeatureCardsStackOnMobile"/>
+                    <include name="testNoHorizontalOverflow"/>
+                    <include name="testFooterStacksOnMobile"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Homepage — iPhone 12" parallel="methods" thread-count="2">
+        <parameter name="viewport" value="IPHONE_12"/>
+        <classes>
+            <class name="com.responsive.tests.HomepageLayoutTest">
+                <methods>
+                    <include name="testHeroVisibility"/>
+                    <include name="testFeatureCardsStackOnMobile"/>
+                    <include name="testNoHorizontalOverflow"/>
+                    <include name="testFooterStacksOnMobile"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Homepage — Samsung Galaxy S21" parallel="methods" thread-count="2">
+        <parameter name="viewport" value="SAMSUNG_GALAXY_S21"/>
+        <classes>
+            <class name="com.responsive.tests.HomepageLayoutTest">
+                <methods>
+                    <include name="testHeroVisibility"/>
+                    <include name="testNoHorizontalOverflow"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <!-- ─── Tablet Suite ──────────────────────────────────────────────────────── -->
+    <test name="Homepage — iPad Mini" parallel="methods" thread-count="2">
+        <parameter name="viewport" value="IPAD_MINI"/>
+        <classes>
+            <class name="com.responsive.tests.HomepageLayoutTest">
+                <methods>
+                    <include name="testHeroVisibility"/>
+                    <include name="testNoHorizontalOverflow"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Homepage — iPad Pro 12 Landscape" parallel="methods" thread-count="2">
+        <parameter name="viewport" value="IPAD_PRO_12_LANDSCAPE"/>
+        <classes>
+            <class name="com.responsive.tests.HomepageLayoutTest">
+                <methods>
+                    <include name="testHeroVisibility"/>
+                    <include name="testNoHorizontalOverflow"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <!-- ─── Desktop Suite ─────────────────────────────────────────────────────── -->
+    <test name="Homepage — Laptop 1366" parallel="methods" thread-count="2">
+        <parameter name="viewport" value="LAPTOP_STANDARD"/>
+        <classes>
+            <class name="com.responsive.tests.HomepageLayoutTest">
+                <methods>
+                    <include name="testHeroVisibility"/>
+                    <include name="testFeatureCardsInRowOnDesktop"/>
+                    <include name="testNoHorizontalOverflow"/>
+                    <include name="testFooterColumnsOnDesktop"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Homepage — Desktop 1920" parallel="methods" thread-count="2">
+        <parameter name="viewport" value="DESKTOP_HD"/>
+        <classes>
+            <class name="com.responsive.tests.HomepageLayoutTest">
+                <methods>
+                    <include name="testHeroVisibility"/>
+                    <include name="testFeatureCardsInRowOnDesktop"/>
+                    <include name="testNoHorizontalOverflow"/>
+                    <include name="testFooterColumnsOnDesktop"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+</suite>
